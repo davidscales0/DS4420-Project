@@ -25,4 +25,6 @@ def regression(X_train,y_train,X_test,y_test):
     pred = clf.predict(X_test)
     prob = clf.predict_proba(X_test)[:, 1]
 
-    return confusion_matrix(y_test, pred), classification_report(y_test, pred, target_names=["NORMAL", "PNEUMONIA"]), round(roc_auc_score(y_test, prob), 3)
+    return (confusion_matrix(y_test, pred),
+            classification_report(y_test, pred, target_names=["NORMAL", "PNEUMONIA"], output_dict=True),
+            round(roc_auc_score(y_test, prob), 3))
